@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-devanagari: "Noto Serif Devanagari", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-obsidian: #0e0b09;
+  --color-espresso: #17120e;
+  --color-walnut: #231b15;
+  --color-amber-glow: #d38d42;
+  --color-saffron: #e7b46a;
+  --color-ivory: #f6efe6;
+  --color-sand: #ede3d4;
+  --color-clay: #7f5232;
+  --color-herb: #3d6b4a;
+}
+
+@layer base {
+  html {
+    background-color: #0e0b09;
+    color: #f5ede2;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #0e0b09;
+  }
+
+  ::selection {
+    background-color: rgba(211, 141, 66, 0.35);
+    color: #fff8ef;
+  }
+}
+
+/* Custom utility classes for editorial typography and subtle grain */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0b09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a2d22;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d38d42;
+}
+
+/* Subtle warm film noise overlay for dark editorial surfaces */
+.grain-overlay {
+  background-image: radial-gradient(rgba(231, 180, 106, 0.05) 0.5px, transparent 0.5px);
+  background-size: 22px 22px;
+}
+
+/* Pure veg indicator square per FSSAI standard */
+.veg-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #2f7d45;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.veg-dot::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: #2f7d45;
+}
+
+/* Non-veg indicator square per FSSAI standard */
+.nonveg-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #a63d2d;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.nonveg-dot::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 6.5px solid #a63d2d;
+}
